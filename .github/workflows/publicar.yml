@@ -1,0 +1,21 @@
+name: Publicar
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publicar.yml']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: v1.0.0
+      APK: https://expo.dev/artifacts/eas/L7KtOzusw5W3B8er5A1siXJzpmm0UViNNRmbYENn9LM.apk
+      SHA256: d1c8cdea82bfb0bde9abe66d3ecfc1d67d5d25ee08e77f9e0d541123f60b7183
+    steps:
+      - run: |
+          curl -fsSL -o MiniStories.apk "$APK"
+          echo "$SHA256  MiniStories.apk" | sha256sum -c
+          gh release create "$VERSION" MiniStories.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Mini Stories 1.0" --notes "Descarga MiniStories.apk y ábrela en tu teléfono Android."
